@@ -10,7 +10,6 @@
 	`void hello_test_func(t_pd *dummy);`
 	
 3. 適当なソースに関数の実装を書く.
-
     ```
     void hello_test_func(t_pd *dummy){
         fprintf(stdout, "[testOut]hello.\n");
@@ -21,10 +20,7 @@
 	
 4. コマンドラインから pd を起動する.
 
-5. pd に "hello_test_func;" を送信してコマンドラインにログが出力されることを確認するべし.
-
-パッチウィンドウ内でメッセージ送信してもよいし、
-"Cmd+Shft+m" で呼び出しできるメッセージ送信のGUIを使ってもよい.
+5. pd に "hello_test_func;" を送信してコマンドラインにログが出力されることを確認するべし.パッチウィンドウ内でメッセージ送信してもよいし、"Cmd+Shft+m" で呼び出しできるメッセージ送信のGUIを使ってもよい.
     `[ pd hello_test_func; (`
 
 ## 02 関数を追加する(GUIイベントあり)
