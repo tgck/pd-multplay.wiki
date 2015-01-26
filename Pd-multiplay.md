@@ -2,7 +2,7 @@
 
 ### hello_test_func()という関数を作成する場合
 
-1. m_glob.c の glob_init() にメッセージハンドラを宣言する.
+1. **m_glob.c** の **glob_init()** にメッセージハンドラを宣言する.
 
 	`class_addmethod(glob_pdobject, (t_method)hello_test_func, gensym("hello_test_func"), 0);`
 	
@@ -33,12 +33,13 @@
 
 ## 11 プリントデバッグする
 
-pd がメッセージを捌く箇所である binbuffer の内容を逐一 print してやると便利.
-具体的には m_binbuf.c の 
+pd がメッセージを捌く箇所である **binbuffer** の内容を逐一 print してやると便利.
+
+具体的には **m_binbuf.c** の 
 
     void binbuf_eval(t_binbuf*, t_pd*, int, t_atom*)
 
-で　t_binbuf を参照すればよい.(コミット c9b3fa8fad0a902e56e91d9aed2d38fdfd76d993)
+あたりで　**t_binbuf** の中身を取り出せばよい.
 
 こんな感じで出力される.
 
@@ -47,7 +48,7 @@ pd がメッセージを捌く箇所である binbuffer の内容を逐一 print
 
 ### 11.1 シンボル
 
-symbol*型の変数 s に対して s->s_name とすることで, シンボルの文字列表現がとれる.
+symbol\*型の変数 s に対して **s->s_name** とすることで, シンボルの文字列表現がとれる.
 
     
     t_class *class_new(t_symbol *s, t_newmethod newmethod, t_method freemethod,
@@ -61,7 +62,7 @@ symbol*型の変数 s に対して s->s_name とすることで, シンボルの
 ### 11.2 クラス
 
 クラスの名前もシンボルである. 
-したがって class*型の変数 c に対して c->c_name とすることで, クラス名のシンボル型表現がとれる.
+したがって class\*型の変数 c に対して **c->c_name** とすることで, クラス名のシンボル型表現がとれる.
 
     void class_addmethod(t_class *c, t_method fn, t_symbol *sel, t_atomtype arg1, ...) {
         fprintf(stderr, "-- class_addmethod to [%s] with selector [%s]\n",
