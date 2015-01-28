@@ -87,3 +87,6 @@ symbol\*型の変数 s に対して **s->s_name** とすることで, シンボ�
 ### 11.6 オブジェクト
 
 ### 11.7 グローバルオブジェクト(pdオブジェクト)
+
+    fprintf(stdout, "%s\n", class_getname(glob_pdobject));
+    //-> "pd"
