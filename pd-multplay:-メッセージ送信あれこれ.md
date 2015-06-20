@@ -7,6 +7,7 @@
     ;.x219630 toggle  // トグル
     ;.x219630 bng     // bang
     ;.x219630 text    // コメント 
+    ;.x219630 obj     // (空の)オブジェクト
 
 ## 参考
 g_canvas_setup @ g_canvas.c をみれば
