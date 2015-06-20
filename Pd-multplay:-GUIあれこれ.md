@@ -3,6 +3,15 @@
 `dialog_message` (メニューで言うところの "Messages..")を
 クローンさせるかたちで、GUIを追加する方法を示す。
 
+## 完成像
+メニュー
+
+![メニュー](https://raw.githubusercontent.com/wiki/tgck/pd-multplay/images/gui_01.png)
+
+GUI
+
+![GUI](https://raw.githubusercontent.com/wiki/tgck/pd-multplay/images/gui_02.png)
+
 ## 手順
 ###1. 処理の実体を作る
 ####ファイルをコピー新規で作成
