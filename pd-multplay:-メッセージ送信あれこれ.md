@@ -1,8 +1,17 @@
 # オブジェクトの作成
 
-キャンバスに対して所定のキーワードを指定すればよい
+## 方法
+キャンバスに対して所定のキーワード(シンボル)を指定すればよい
 
     ;.x219630 numbox  // ナンバーボックス
     ;.x219630 toggle  // トグル
     ;.x219630 bng     // bang
     ; 
+
+## 参考
+g_canvas_setup @ g_canvas.c をみれば
+キャンバスが受付けできるシンボルが列挙されているのがわかる
+
+    /* -------------- IEMGUI: button, toggle, slider, etc.  ------------ */
+    class_addmethod(canvas_class, (t_method)canvas_bng, gensym("bng"), A_GIMME, A_NULL);
+    class_addmethod(canvas_class, (t_method)canvas_toggle, gensym("toggle"), A_GIMME, A_NULL);
