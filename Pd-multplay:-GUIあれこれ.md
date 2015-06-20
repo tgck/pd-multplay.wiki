@@ -47,3 +47,6 @@ GUI
 		proc ::pd_menucommands::menu_message_dialog2 {} {
 			::dialog_message2::open_message_dialog2 $::focused_window
 		}
+
+## ソース
+[diff](https://github.com/tgck/pd-multplay/pull/3/files)
