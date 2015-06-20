@@ -1,1 +1,31 @@
-作成予定
+# GUIの追加
+
+`dialog_message` (メニューで言うところの "Messages..")を
+クローンさせるかたちで、GUIを追加する方法を示す。
+
+## 手順
+1. 処理の実体を作る
+-適当なファイルをコピー新規で作成 (dialog_message2.tcl)
+-ネームスペース、関数名を別名にする
+	dialog_message -> dialog_message2
+	export open_message_dialog -> export open_message_dialog2
+
+-GUIのリソースリストを更新
+	$ ./pkg_mkIndex.tcl  # pkgIndex.tcl　が更新される(当該ファイルは手動更新する必要ない)
+	
+2. メニューを作る
+-見た目のみ。
+	pd_menus.tcl
+	    $mymenu entryconfigure [_ "Message2..."] -command {menu_message_dialog2}
+	    $mymenu add command -label [_ "Message2..."]
+
+3. GUIのグローバル空間から作成した処理実体が見えるようにする
+	pd-gui.tcl
+	    # 依存するパッケージを追加
+	    package require dialog_message2
+
+4. メニュー(見た目)と処理実体のバインド
+	pd_menucommands.tcl
+		proc ::pd_menucommands::menu_message_dialog2 {} {
+			::dialog_message2::open_message_dialog2 $::focused_window
+		}
